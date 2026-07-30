@@ -27,10 +27,31 @@ type ProductFilterParams = {
 	vts?: string;
 };
 
+const EMPTY_FACETS = {
+	priceBounds: { min: 0, max: 0 },
+	variantTypes: [],
+	categories: [],
+	collections: [],
+	brands: [],
+} satisfies NonNullable<Awaited<ReturnType<typeof commerce.productFilters>>>;
+
 async function getFilterFacets() {
 	"use cache";
 	cacheLife("minutes");
-	return commerce.productFilters();
+	try {
+		const facets = await commerce.productFilters();
+		return {
+			...EMPTY_FACETS,
+			...facets,
+			priceBounds: { ...EMPTY_FACETS.priceBounds, ...facets?.priceBounds },
+			variantTypes: facets?.variantTypes ?? [],
+			categories: facets?.categories ?? [],
+			collections: facets?.collections ?? [],
+			brands: facets?.brands ?? [],
+		};
+	} catch {
+		return EMPTY_FACETS;
+	}
 }
 
 export async function generateMetadata({

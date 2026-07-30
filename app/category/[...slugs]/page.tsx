@@ -42,7 +42,16 @@ async function getFilterFacets() {
 	cacheLife("minutes");
 	// Filters are an enhancement — never let a facets failure take down the product list.
 	try {
-		return await commerce.productFilters();
+		const facets = await commerce.productFilters();
+		return {
+			...EMPTY_FACETS,
+			...facets,
+			priceBounds: { ...EMPTY_FACETS.priceBounds, ...facets?.priceBounds },
+			variantTypes: facets?.variantTypes ?? [],
+			categories: facets?.categories ?? [],
+			collections: facets?.collections ?? [],
+			brands: facets?.brands ?? [],
+		};
 	} catch {
 		return EMPTY_FACETS;
 	}

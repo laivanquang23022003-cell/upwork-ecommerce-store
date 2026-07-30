@@ -14,7 +14,6 @@ import { AuthButton } from "@/components/auth-button";
 import { CookieConsent } from "@/components/cookie-consent";
 import { ErrorOverlayRemover, NavigationReporter } from "@/components/devtools";
 import { NewsletterDialog } from "@/components/newsletter-dialog";
-import { ReferralBadge } from "@/components/referral-badge";
 import { Toaster } from "@/components/ui/sonner";
 import { YnsLink } from "@/components/yns-link";
 import { AUTH_ENABLED } from "@/lib/auth-config";
@@ -158,7 +157,6 @@ async function CartProviderWrapper({ children }: { children: React.ReactNode }) 
 				</header>
 				<main className="flex-1">{children}</main>
 				<Footer />
-				<ReferralBadge />
 			</div>
 			<CartSidebar />
 		</CartProvider>
